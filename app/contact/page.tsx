@@ -185,6 +185,35 @@ export default function ContactPage() {
                 </div>
               </CardContent>
             </Card>
+             {/* FAQ Section */}
+             <Card className="animate-slide-up" style={{ animationDelay: "0.2s" }}>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <HelpCircle className="w-5 h-5 mr-2" />
+                  Quick Answers
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {[
+                    {
+                      q: "What are your admission requirements?",
+                      a: "Requirements vary by grade level. Visit our Admissions page for details.",
+                    },
+                    {
+                      q: "Do you offer financial aid?",
+                      a: "Yes, we offer scholarships and payment plans. Contact admissions for more info.",
+                    },
+                    { q: "Can I schedule a campus tour?", a: "Contact us to schedule a personalized tour." },
+                  ].map((faq, index) => (
+                    <div key={index} className="border-b border-gray-200 pb-2">
+                      <h4 className="font-semibold text-sm mb-1">{faq.q}</h4>
+                      <p className="text-xs text-gray-600">{faq.a}</p>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           {/* Right Column */}
@@ -300,35 +329,7 @@ export default function ContactPage() {
               </CardContent>
             </Card>
 
-            {/* FAQ Section */}
-            <Card className="animate-slide-up" style={{ animationDelay: "0.2s" }}>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <HelpCircle className="w-5 h-5 mr-2" />
-                  Quick Answers
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {[
-                    {
-                      q: "What are your admission requirements?",
-                      a: "Requirements vary by grade level. Visit our Admissions page for details.",
-                    },
-                    {
-                      q: "Do you offer financial aid?",
-                      a: "Yes, we offer scholarships and payment plans. Contact admissions for more info.",
-                    },
-                    { q: "Can I schedule a campus tour?", a: "Contact us to schedule a personalized tour." },
-                  ].map((faq, index) => (
-                    <div key={index} className="border-b border-gray-200 pb-2">
-                      <h4 className="font-semibold text-sm mb-1">{faq.q}</h4>
-                      <p className="text-xs text-gray-600">{faq.a}</p>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+           
           </div>
         </div>
 
