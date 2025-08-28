@@ -29,7 +29,16 @@ import { toppers , examSchedule , academicStats } from "@/const"
 export default function ResultsPage() {
   const [rollNumber, setRollNumber] = useState("")
   const [selectedClass, setSelectedClass] = useState("")
-  const [searchResult, setSearchResult] = useState<any>(null)
+  interface SearchResult {
+    name: string;
+    rollNo: string;
+    class: string;
+    percentage: number;
+    subjects: Record<string, number>;
+    [key: string]: any; // For any additional properties
+  }
+
+  const [searchResult, setSearchResult] = useState<SearchResult | null>(null)
   const [isSearching, setIsSearching] = useState(false)
 
   const handleSearch = async () => {
